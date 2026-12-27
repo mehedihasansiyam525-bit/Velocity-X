@@ -52,7 +52,7 @@ scenery.forEach(o=>{o.position.z+=move;if(o.position.z>18)o.position.z-=mode==='
 traffic.forEach(v=>{v.position.z+=move*1.06;if(v.position.z>15){v.position.z=-300-Math.random()*100;v.position.x=(Math.random()-.5)*7}});
 let target=camMode===0?new THREE.Vector3(car.position.x*.4,5.2,car.position.z+10):camMode===1?new THREE.Vector3(car.position.x,2.2,car.position.z+1.5):new THREE.Vector3(car.position.x,11,car.position.z+7);camera.position.lerp(target,.12);camera.lookAt(car.position.x,1,car.position.z-10);
 if(mode==='circuit'&&lapDist>260){lapDist=0;$('toast').textContent='LAP COMPLETE';setTimeout(()=>$('toast').textContent='',1200)}
-$('speed').innerHTML=String(Math.round(speed*3.6)).padStart(3,'0')+' <small>KM/H</small>';$('gear').textContent='GEAR '+Math.max(1,Math.min(6,Math.floor(speed/10)+1)}
+$('speed').innerHTML=String(Math.round(speed*3.6)).padStart(3,'0')+' <small>KM/H</small>';$('gear').textContent='GEAR '+Math.max(1,Math.min(6,Math.floor(speed/10)+1))}
 renderer.render(scene,camera)}
 $('start').onclick=init;
 $('exit').onclick=()=>{running=false;$('hud').style.display='none';$('menu').style.display='grid'};
